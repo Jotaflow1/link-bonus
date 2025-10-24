@@ -1,0 +1,257 @@
+v<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus Links da Sorte</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 2rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background 1s ease;
+  }
+
+  h1 {
+    font-size: 3rem;
+    text-align: center;
+    text-shadow: 2px 2px 8px #000;
+    margin-bottom: 2rem;
+  }
+
+  h1 .emoji {
+    font-size: 3rem;
+    display: inline-block;
+    animation: wiggle 1.5s infinite;
+    margin-left: 10px;
+  }
+
+  @keyframes wiggle {
+    0%,100% { transform: rotate(0deg);}
+    25% { transform: rotate(-15deg);}
+    75% { transform: rotate(15deg);}
+  }
+
+  #links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  .link-item {
+    background: rgba(0,0,0,0.6);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #ff00de;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInUp 0.5s ease;
+    position: relative;
+  }
+
+  .link-item.annuncio {
+    border: 2px solid gold;
+  }
+
+  @keyframes fadeInUp {
+    from {opacity:0; transform: translateY(10px);}
+    to {opacity:1; transform: translateY(0);}
+  }
+
+  .link-thumb {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+  }
+
+  .link-info {
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .link-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+  }
+
+  .link-name .emoji {
+    margin-left: 6px;
+    animation: wiggle 1.2s infinite;
+    font-size: 1.8rem;
+  }
+
+  .link-btn {
+    padding: 6px;
+    text-align: center;
+    background: linear-gradient(45deg,#ff00de,#00bfff);
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .link-btn:hover {
+    background: linear-gradient(45deg,#00bfff,#ff00de);
+  }
+
+  .link-site {
+    font-size: 0.8rem;
+    color: #ccc;
+    text-align: center;
+  }
+
+  .link-number {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: rgba(0,0,0,0.7);
+    padding: 3px 6px;
+    border-radius: 6px;
+    font-weight: bold;
+  }
+
+  footer {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    text-align: center;
+    color: #fff;
+    text-shadow: 1px 1px 3px #000;
+  }
+</style>
+</head>
+<body>
+<h1>Meus Links da Sorte <span class="emoji">🤑</span></h1>
+
+<div id="links"></div>
+
+<footer>Criador: D-Jota</footer>
+
+<script>
+const linksData = [
+  {name:"FUN1977 Online Slots", url:"https://211.43.149.87:5001/?id=764732857", anuncio:false},
+  {name:"FUN1977 Online Slots", url:"https://www.915bet.win/?id=394412187", anuncio:false},
+  {name:"Barion", url:"https://www.284bet1.com/?dl=1on49k", anuncio:true},
+  {name:"Barion", url:"https://www.535bet.fun/?id=126331154", anuncio:false},
+  {name:"Barion", url:"https://775kg.com/?id=220314041", anuncio:true},
+  {name:"Barion", url:"https://hi78.biz/?a=pfaw5vxa", anuncio:true}
+  // Adicione todos os outros links aqui
+];
+
+const linksContainer = document.getElementById('links');
+const emojis = ['🤑','🎰','💸','🪙','💵','🎲','🍀','💎','🥇','🔥'];
+let emojiIndex = 0;
+
+async function generateLinks() {
+  let images = [];
+
+  for(let i=0;i<linksData.length;i++){
+    const {name,url,anuncio} = linksData[i];
+
+    const linkItem = document.createElement('div');
+    linkItem.className = 'link-item' + (anuncio ? ' annuncio' : '');
+
+    const number = document.createElement('div');
+    number.className = 'link-number';
+    number.textContent = i+1;
+    linkItem.appendChild(number);
+
+    const img = document.createElement('img');
+    img.className = 'link-thumb';
+    img.src = 'https://via.placeholder.com/300x100?text=Carregando...';
+    linkItem.appendChild(img);
+
+    try {
+      const res = await fetch('https://api.microlink.io/?url='+encodeURIComponent(url));
+      const data = await res.json();
+      if(data.status==='success' && data.data.image && data.data.image.url){
+        img.src = data.data.image.url;
+        images.push(data.data.image.url);
+      } else {
+        img.src = 'https://via.placeholder.com/300x100?text=Sem+Imagem';
+      }
+    } catch(err) {
+      img.src = 'https://via.placeholder.com/300x100?text=Erro';
+    }
+
+    const info = document.createElement('div');
+    info.className = 'link-info';
+
+    const title = document.createElement('div');
+    title.className = 'link-name';
+    title.textContent = name;
+
+    const emoji = document.createElement('span');
+    emoji.className = 'emoji';
+    emoji.textContent = emojis[emojiIndex%emojis.length];
+    emojiIndex++;
+    title.appendChild(emoji);
+
+    const siteName = document.createElement('div');
+    siteName.className = 'link-site';
+    siteName.textContent = new URL(url).hostname;
+
+    const linkBtn = document.createElement('a');
+    linkBtn.className = 'link-btn';
+    linkBtn.href = url;
+    linkBtn.target = '_blank';
+    linkBtn.textContent = 'Clica Aqui';
+
+    info.appendChild(title);
+    info.appendChild(siteName);
+    info.appendChild(linkBtn);
+    linkItem.appendChild(info);
+
+    linksContainer.appendChild(linkItem);
+  }
+
+  // Gerar imagem de fundo mesclada usando canvas
+  if(images.length){
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+
+    const imgElements = await Promise.all(images.map(src => new Promise(res=>{
+      const im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.src = src;
+      im.onload = ()=>res(im);
+      im.onerror = ()=>res(null);
+    })));
+
+    // Mesclar imagens proporcionalmente
+    imgElements.forEach((im, idx) => {
+      if(im){
+        const w = width / imgElements.length;
+        ctx.globalAlpha = 0.5;
+        ctx.drawImage(im, idx*w, 0, w, height);
+      }
+    });
+
+    // Blur usando CSS
+    const dataUrl = canvas.toDataURL();
+    document.body.style.backgroundImage = `url(${dataUrl})`;
+    document.body.style.filter = 'blur(6px) brightness(0.6)';
+  }
+}
+
+generateLinks();
+</script>
+</body>
+</html>
